@@ -18,7 +18,7 @@ Once registered, all default MVC logging will use the updated TraceIdenfier.
 
 You can access the HttpContext.TraceIdentifier if you wish to access the CorrelationId for custom logging. This depends on having access to the HttpContext which may not always be the case. By default in MVC you have access to the context on a Controller.
 
-If you need access in a custom class you may need to include the IHttpContextAccessor in your constructor. This will work assuming this has been added to the service provider. By default, MVC no longer adds this (see [this issue](https://github.com/aspnet/Hosting/issues/793), but you may register it yourself. If you are using ASP.NET Core Identity, then that will already have included the service registration.
+If you need access in a custom class you may need to include the IHttpContextAccessor in your constructor. This will work assuming this has been added to the service provider. By default, MVC no longer adds this (see [this issue](https://github.com/aspnet/Hosting/issues/793)), but you may register it yourself. If you are using ASP.NET Core Identity, then that will already have included the service registration.
 
 ### Configuration
 
