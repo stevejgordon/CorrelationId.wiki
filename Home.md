@@ -29,6 +29,6 @@ If you want to customise the header name which is inspected for an existing Corr
 
 **Example of registration with options:**
 
-            app.UseCorrelationId(new CorrelationIdOptions {
-                Header = "a-different-header"
-            });
+    app.UseCorrelationId(new CorrelationIdOptions {
+        Header = "a-different-header"
+    });
