@@ -2,4 +2,29 @@ Provides basic middleware for syncing a TraceIdentity (correlation ID) across AS
 
 ## Setting Up
 
-TODO
+Install via NuGet first: Install-Package CorrelationId
+
+To enable the middleware, add the following line to your Configure method (usually located in Startup.cs).
+
+    app.UseCorrelationId();
+
+This needs to be included at the top of your Configrue method to ensure that this is registered first in the pipeline. Otherwise you may have some log messages using the prior TraceIdentifier.
+
+Any calls your application passing a CorrelationID header will then result in the TraceIdentifier being updated to match the provided ID.
+
+By default CorrelationId looks for a header named "X-Correlation-ID". This is configurable (see below).
+
+Once registered, all default MVC logging will use the updated TraceIdenfier.
+
+### Configuration
+
+If you want to customise the header name which is inspected for an existing CorrelationId then you may register the middleware, passing in a CorrelationIdOptions. There are two options you may set:
+
+1. Header - This is the name of the header to inspect for an existing CorrelationId.
+2. IncludeInResponse - Determines whether the CorrelationId is included in HttpResponses to the client.
+
+**Example of registration with options:**
+
+            app.UseCorrelationId(new CorrelationIdOptions {
+                Header = "a-different-header"
+            });
