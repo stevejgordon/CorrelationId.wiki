@@ -20,6 +20,10 @@ You can access the HttpContext.TraceIdentifier if you wish to access the Correla
 
 If you need access in a custom class you may need to include the IHttpContextAccessor in your constructor. This will work assuming this has been added to the service provider. By default, MVC no longer adds this (see [this issue](https://github.com/aspnet/Hosting/issues/793)), but you may register it yourself. If you are using ASP.NET Core Identity, then that will already have included the service registration.
 
+### Passing on the correlation ID
+
+When your code calls another service you will need to get the correlation ID from the HttpContext.TraceIdentifier property and pass it as a header in your HTTP call. As long as both services are configured with the same header name and both have the Correlation ID middleware enabled, you will see all logging using a matching value.
+
 ### Configuration
 
 If you want to customise the header name which is inspected for an existing CorrelationId then you may register the middleware, passing in a CorrelationIdOptions. There are two options you may set:
