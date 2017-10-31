@@ -8,7 +8,7 @@ To enable the middleware, add the following line to your Configure method (usual
 
     app.UseCorrelationId();
 
-This needs to be included at the top of your Configrue method to ensure that this is registered first in the pipeline. Otherwise you may have some log messages using the prior TraceIdentifier.
+This needs to be included at the top of your Configure method to ensure that this is registered first in the pipeline. Otherwise you may have some log messages using the prior TraceIdentifier.
 
 Any calls your application passing a CorrelationID header will then result in the TraceIdentifier being updated to match the provided ID.
 
