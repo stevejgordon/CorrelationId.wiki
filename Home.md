@@ -1,0 +1,1 @@
+The current version of this library is 2.x. The documentation is available at
