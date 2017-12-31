@@ -1,9 +1,38 @@
 Provides basic middleware for syncing a TraceIdentity (correlation ID) across ASP.NET Core APIs.
 
-## Setting Up
+# Installation
 
-Install via NuGet first: Install-Package CorrelationId
+First install the package via NuGet: Install-Package CorrelationId
 
+## v2.x
+
+In order to use the 2.0.0 version of this library, the IServiceCollection extension method will need to be called in ConfigureServices:
+
+```
+public void ConfigureServices(IServiceCollection services)
+{
+   services.AddMvc();
+   services.AddCorrelationId();
+}
+```
+
+The middleware then needs to be added in the Configure method, prior to registering calling UseMvc and any other middleware that you want to have access to the correct CorrelationId. Usually it can be one of the first items registered.
+
+```
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+   app.UseCorrelationId();
+
+   if (env.IsDevelopment())
+   {
+	  app.UseDeveloperExceptionPage();
+   }
+
+   app.UseMvc();
+}
+```
+
+## v1.x (Depreciated)
 To enable the middleware, add the following line to your Configure method (usually located in Startup.cs).
 
     app.UseCorrelationId();
